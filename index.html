@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerPath AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ===== S-01 Skill profile ===== -->
+<section class="screen" id="skills" aria-label="Build your skill profile">
+  <div class="row"><span class="brand">CareerPath AI</span><small class="cap">Step 1 of 3</small></div>
+  <h1>Build your skill profile</h1>
+  <p class="sub">Add skills you already have to get career recommendations that fit you.</p>
+  <div class="row"><b>Your skills</b><small class="cap" id="sk-n"></small></div>
+  <div class="segs" id="sk-seg"></div>
+  <label for="sk-in"><b>Add a skill</b></label>
+  <div class="inrow"><input id="sk-in" placeholder="Search or type a skill" autocomplete="off" aria-describedby="sk-err"><button class="add" id="sk-add" data-a="add">Add</button></div>
+  <p class="err" id="sk-err" role="alert"></p>
+  <div id="sk-sug"></div>
+  <div id="sk-list"></div>
+  <div class="foot">
+    <button class="btn" id="sk-go" data-a="cont">Continue</button>
+    <p class="cap c" id="sk-hint"></p>
+    <p class="cap c">You can edit your skills at any time.</p>
+  </div>
+</section>
+
+<!-- ===== S-02 Dashboard ===== -->
+<section class="screen" id="dash" aria-label="Dashboard">
+  <div class="brand"><span class="logo"></span>CareerPath AI</div>
+  <h1>Dashboard</h1>
+  <div id="dash-b"></div>
+</section>
+
+<!-- ===== S-03 Choose a target career ===== -->
+<section class="screen" id="choose" aria-label="Choose a target career">
+  <button class="back" data-a="back">‹ Back</button>
+  <h1>Choose a target career</h1>
+  <p class="sub">Pick the career you want to work toward. You can change it any time.</p>
+  <p class="cap">Sorted by how well it matches your skills</p>
+  <div id="ch-l" role="radiogroup" aria-label="Careers"></div>
+  <button class="lnk" data-a="go" data-v="explore">Not sure? Explore all careers ›</button>
+  <div class="foot">
+    <button class="btn" id="ch-set" data-a="setc">Choose a career to continue</button>
+    <p class="cap c">Your dashboard will update with your match and next step.</p>
+  </div>
+</section>
+
+<!-- ===== S-04 Explore careers ===== -->
+<section class="screen" id="explore" aria-label="Explore careers">
+  <h1>Explore careers</h1>
+  <div class="filters">
+    <label>Interest<select id="fi"><option>Any</option><option>Web</option><option>Data</option><option>AI</option></select></label>
+    <label>Difficulty<select id="fd"><option>Any</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+    <label>Min. match<select id="fm"><option value="0">Any</option><option value="40" selected>Over 40%</option><option value="60">Over 60%</option></select></label>
+  </div>
+  <div class="row"><small class="cap" id="ex-n"></small><small class="cap">Sort: Best match</small></div>
+  <div id="ex-c"></div>
+  <div id="ex-l"></div>
+  <div class="foot" id="ex-f"></div>
+</section>
+
+<!-- ===== S-05 Career detail ===== -->
+<section class="screen" id="role" aria-label="Career detail">
+  <button class="back" data-a="back">‹ Back</button>
+  <div id="role-b"></div>
+  <div class="foot" id="role-f"></div>
+</section>
+
+<!-- 05 — Compare careers -->
+<section class="screen" id="compare" data-career-screen aria-label="Compare careers"></section>
+<!-- 05b — Choose a career -->
+<section class="screen" id="compareChoose" data-career-screen aria-label="Choose a career"></section>
+<!-- 05c — Comparison empty -->
+<section class="screen" id="compareEmpty" data-career-screen aria-label="Comparison empty"></section>
+<!-- 06 — Skill gap analysis -->
+<section class="screen" id="gap" data-career-screen aria-label="Skill gap analysis"></section>
+<!-- 06b — Skill details -->
+<section class="screen" id="skillDetail" data-career-screen aria-label="Skill details"></section>
+<!-- 06c — Skill added successfully -->
+<section class="screen" id="skillAdded" data-career-screen aria-label="Skill added successfully"></section>
+<!-- 07 — Recommendation explanation -->
+<section class="screen" id="reasons" data-career-screen aria-label="Recommendation explanation"></section>
+<!-- 07b — Recommendation insights -->
+<section class="screen" id="insights" data-career-screen aria-label="Recommendation insights"></section>
+<!-- 07c — Recommendation unavailable -->
+<section class="screen" id="reasonError" data-career-screen aria-label="Recommendation unavailable"></section>
+<!-- 07d — Recommendation loading -->
+<section class="screen" id="reasonLoading" data-career-screen aria-label="Recommendation loading"></section>
+<!-- 08 — Adjust priorities -->
+<section class="screen" id="priorities" data-career-screen aria-label="Adjust priorities"></section>
+<!-- 08b — Priorities updated -->
+<section class="screen" id="applied" data-career-screen aria-label="Priorities updated"></section>
+<!-- 08c — Priorities not saved -->
+<section class="screen" id="saveError" data-career-screen aria-label="Priorities not saved"></section>
+
+<!-- ===== Member 3 | Figma screens 09–12 ===== -->
+<section class="screen" id="whatif" data-career-screen data-member-three aria-label="What-if scenarios"></section>
+<section class="screen" id="roadmap" data-career-screen data-member-three aria-label="Your roadmap"></section>
+<section class="screen" id="learn" data-career-screen data-member-three aria-label="Learn &amp; build"></section>
+<section class="screen" id="progress" data-career-screen data-member-three aria-label="Progress &amp; readiness"></section>
+
+<!-- ===== Placeholder for teammates' screens (Compare, Roadmap, Progress) ===== -->
+<section class="screen" id="soon">
+  <h1 id="soon-t"></h1>
+  <div class="card c"><b>Coming soon</b><p class="cap">This screen is built by a teammate. Add a &lt;section&gt; here and a renderer in js/script.js.</p></div>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="Main" hidden></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
